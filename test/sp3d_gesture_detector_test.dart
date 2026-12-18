@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:simple_3d_renderer/simple_3d_renderer.dart';
 
@@ -9,7 +9,10 @@ void main() {
   late List<String> log;
 
   Widget wrap(Widget child, {DeviceGestureSettings? gestureSettings}) {
-    final Widget r = MaterialApp(home: Scaffold(body: Center(child: child)));
+    final Widget r = Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(child: child),
+    );
     if (gestureSettings == null) {
       return r;
     }

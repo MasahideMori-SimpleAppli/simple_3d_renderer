@@ -1,3 +1,8 @@
+## 24.0.1 - 2026-12-18
+
+* Replaced deprecated `package:flutter/material.dart` imports (deprecated in Flutter v3.47.0-0.0.pre) with `package:flutter/widgets.dart`, `package:flutter/foundation.dart`, and `dart:ui` to resolve static analysis issues without adding new dependencies.
+* Updated the example app, tests, and README usage examples to use `package:flutter/widgets.dart`.
+
 ## 24.0.0
 
 * Added a touch slop to `Sp3dGestureDetector`, so that a stationary touch is no

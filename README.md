@@ -25,7 +25,7 @@ However, Sp3dObj is intended for scientific use and has significant differences 
 
 ## Usage
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_3d/simple_3d.dart';
 import 'package:util_simple_3d/util_simple_3d.dart';
 import 'package:simple_3d_renderer/simple_3d_renderer.dart';
@@ -35,7 +35,7 @@ void main() async {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   State<StatefulWidget> createState() => _MyAppState();
@@ -71,38 +71,29 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    if (!isLoaded) {
-      return MaterialApp(
-              title: 'Sp3dRenderer',
-              home: Scaffold(
-                      appBar: AppBar(
-                        backgroundColor: const Color.fromARGB(255, 0, 255, 0),
-                      ),
-                      backgroundColor: const Color.fromARGB(255, 33, 33, 33),
-                      body: Container()));
-    } else {
-      return MaterialApp(
-        title: 'Sp3dRenderer',
-        home: Scaffold(
-          appBar: AppBar(
-            backgroundColor: const Color.fromARGB(255, 0, 255, 0),
-          ),
-          backgroundColor: const Color.fromARGB(255, 33, 33, 33),
-          body: Column(
-            children: [
-              Sp3dRenderer(
-                const Size(800, 800),
-                const Sp3dV2D(400, 400),
-                world,
-                // If you want to reduce distortion, shoot from a distance at high magnification.
-                Sp3dCamera(Sp3dV3D(0, 0, 3000), 6000),
-                Sp3dLight(Sp3dV3D(0, 0, -1), syncCam: true),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
+    return WidgetsApp(
+      title: 'Sp3dRenderer',
+      color: const Color.fromARGB(255, 0, 255, 0),
+      builder: (BuildContext context, Widget? child) {
+        return ColoredBox(
+          color: const Color.fromARGB(255, 33, 33, 33),
+          child: !isLoaded
+              ? Container()
+              : Column(
+                  children: [
+                    Sp3dRenderer(
+                      const Size(800, 800),
+                      const Sp3dV2D(400, 400),
+                      world,
+                      // If you want to reduce distortion, shoot from a distance at high magnification.
+                      Sp3dCamera(Sp3dV3D(0, 0, 3000), 6000),
+                      Sp3dLight(Sp3dV3D(0, 0, -1), syncCam: true),
+                    ),
+                  ],
+                ),
+        );
+      },
+    );
   }
 }
 ```

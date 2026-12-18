@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_3d/simple_3d.dart';
 import 'package:util_simple_3d/util_simple_3d.dart';
 import 'package:simple_3d_renderer/simple_3d_renderer.dart';
@@ -51,39 +51,30 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_isLoaded) {
-      return MaterialApp(
-          title: 'Sp3dRenderer',
-          home: Scaffold(
-              appBar: AppBar(
-                backgroundColor: const Color.fromARGB(255, 0, 255, 0),
-              ),
-              backgroundColor: const Color.fromARGB(255, 33, 33, 33),
-              body: Container()));
-    } else {
-      return MaterialApp(
-        title: 'Sp3dRenderer',
-        home: Scaffold(
-          appBar: AppBar(
-            backgroundColor: const Color.fromARGB(255, 0, 255, 0),
-          ),
-          backgroundColor: const Color.fromARGB(255, 33, 33, 33),
-          body: Column(
-            children: [
-              Sp3dRenderer(
-                const Size(600, 600),
-                const Sp3dV2D(300, 300),
-                _world,
-                // If you want to reduce distortion, shoot from a distance at high magnification.
-                _camera,
-                Sp3dLight(Sp3dV3D(0, 0, -1), syncCam: true),
-                rotationController: _camRCtrl,
-                zoomController: _camZCtrl,
-              ),
-            ],
-          ),
-        ),
-      );
-    }
+    return WidgetsApp(
+      title: 'Sp3dRenderer',
+      color: const Color.fromARGB(255, 0, 255, 0),
+      builder: (BuildContext context, Widget? child) {
+        return ColoredBox(
+          color: const Color.fromARGB(255, 33, 33, 33),
+          child: !_isLoaded
+              ? Container()
+              : Column(
+                  children: [
+                    Sp3dRenderer(
+                      const Size(600, 600),
+                      const Sp3dV2D(300, 300),
+                      _world,
+                      // If you want to reduce distortion, shoot from a distance at high magnification.
+                      _camera,
+                      Sp3dLight(Sp3dV3D(0, 0, -1), syncCam: true),
+                      rotationController: _camRCtrl,
+                      zoomController: _camZCtrl,
+                    ),
+                  ],
+                ),
+        );
+      },
+    );
   }
 }
